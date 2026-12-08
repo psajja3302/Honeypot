@@ -38,10 +38,8 @@ end_session() {
     mv "$stage/logins" "$sessiondir/logins.log" 2>/dev/null
 
     echo "$reason" > "$sessiondir/leave_reason"
-    ausearch -k "$baitkey" -ts "$auditstart" -i > "$sessiondir/audit.log" 2>/dev/null
 
     lxc delete "$name" --force
-    auditctl -D -k "$baitkey" >/dev/null 2>&1
 
     pkill -9 -f "mitm/index.js $mitmconf" 2>/dev/null   # only does anything if it didn't exit
     #make sure the container is really gone before the next cycle
