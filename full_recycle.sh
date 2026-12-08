@@ -1,4 +1,3 @@
-```bash
 #!/bin/bash
 
 if [ $# -lt 2 ]; then
@@ -120,4 +119,3 @@ while true; do
     run_cycle
     sleep 2
 done
-```
